@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar categoría · Portal de Noticias{% endblock %}
+{% block titulo_encabezado %}Eliminar categoría{% endblock %}
+{% block contenido %}
+<p>¿Confirmas la eliminación de «{{ object }}»?</p>
+<p>También se eliminarán las noticias asociadas ({{ object.noticias.count }}).</p>
+<form method="post">
+    {% csrf_token %}
+    <button>Confirmar eliminación</button>
+</form>
+<a href="{% url 'noticias_web:categoria_detalle' object.pk %}">Cancelar</a>
+{% endblock %}

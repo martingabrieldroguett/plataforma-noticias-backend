@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}{% if object %}Editar{% else %}Crear{% endif %} autor · Portal de Noticias{% endblock %}
+{% block titulo_encabezado %}{% if object %}Editar{% else %}Crear{% endif %} autor{% endblock %}
+{% block contenido %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Guardar</button>
+</form>
+<a href="{% url 'noticias_web:autor_lista' %}">Volver al listado</a>
+{% endblock %}

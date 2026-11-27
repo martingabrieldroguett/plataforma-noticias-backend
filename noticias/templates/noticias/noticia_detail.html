@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}{{ object }} · Portal de Noticias{% endblock %}
+{% block titulo_encabezado %}{{ object }}{% endblock %}
+{% block contenido %}
+<dl>
+    <dt>Título</dt><dd>{{ object.titulo|default_if_none:""|linebreaksbr }}</dd>
+    <dt>Contenido</dt><dd>{{ object.contenido|default_if_none:""|linebreaksbr }}</dd>
+    <dt>Autor</dt><dd>{{ object.autor|default_if_none:""|linebreaksbr }}</dd>
+    <dt>Categoría</dt><dd>{{ object.categoria|default_if_none:""|linebreaksbr }}</dd>
+    <dt>Estado</dt><dd>{{ object.get_estado_display|default_if_none:""|linebreaksbr }}</dd>
+    <dt>Publicación</dt><dd>{{ object.fecha_publicacion|default_if_none:""|linebreaksbr }}</dd>
+</dl>
+{% if perms.noticias.change_noticia %}<a href="{% url 'noticias_web:noticia_editar' object.pk %}">Editar</a>{% endif %} {% if perms.noticias.delete_noticia %}<a href="{% url 'noticias_web:noticia_eliminar' object.pk %}">Eliminar</a>{% endif %}
+<a href="{% url 'noticias_web:noticia_lista' %}">Volver al listado</a>
+{% endblock %}

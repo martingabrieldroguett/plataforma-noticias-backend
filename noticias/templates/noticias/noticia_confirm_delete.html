@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar noticia · Portal de Noticias{% endblock %}
+{% block titulo_encabezado %}Eliminar noticia{% endblock %}
+{% block contenido %}
+<p>¿Confirmas la eliminación de «{{ object }}»?</p>
+<form method="post">
+    {% csrf_token %}
+    <button>Confirmar eliminación</button>
+</form>
+<a href="{% url 'noticias_web:noticia_detalle' object.pk %}">Cancelar</a>
+{% endblock %}

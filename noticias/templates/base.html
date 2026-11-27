@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Portal de Noticias{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #203039; background: #faf9f5; }
+        nav, main { max-width: 64rem; margin: auto; padding: 1.2rem; }
+        header { border-bottom: 2px solid #20635d; }
+        nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+        a { color: #155d58; }
+        h1 { font: bold clamp(2rem, 5vw, 3rem)/1.15 Georgia, serif; }
+        .control { display: block; width: min(100%, 40rem); padding: .6rem; font: inherit; }
+        button { padding: .65rem 1rem; background: #205852; color: white; border: 0; font: inherit; cursor: pointer; }
+        .errorlist { color: #8b2020; }
+        li, dd { margin-bottom: .6rem; }
+        dt { font-weight: bold; }
+    </style>
+</head>
+<body>
+<header><nav aria-label="Navegación principal">
+    <a href="{% url 'bienvenida' %}">Inicio</a>
+    <a href="{% url 'noticias_web:categoria_lista' %}">Categorías</a>
+    <a href="{% url 'noticias_web:autor_lista' %}">Autores</a>
+    <a href="{% url 'noticias_web:noticia_lista' %}">Noticias</a>
+    <a href="{% url 'admin:index' %}">Administración</a>
+</nav></header>
+<main>
+    <h1>{% block titulo_encabezado %}Portal de Noticias{% endblock %}</h1>
+    {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

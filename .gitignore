@@ -7,4 +7,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# .env y sql/ no se incluyen aquí 
+.env
+entrega_privada/
+*.sqlite3
+/sql/setup_bd.sql

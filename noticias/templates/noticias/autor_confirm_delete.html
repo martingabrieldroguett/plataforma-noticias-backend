@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar autor · Portal de Noticias{% endblock %}
+{% block titulo_encabezado %}Eliminar autor{% endblock %}
+{% block contenido %}
+<p>¿Confirmas la eliminación de «{{ object }}»?</p>
+<p>También se eliminarán las noticias asociadas ({{ object.noticias.count }}).</p>
+<form method="post">
+    {% csrf_token %}
+    <button>Confirmar eliminación</button>
+</form>
+<a href="{% url 'noticias_web:autor_detalle' object.pk %}">Cancelar</a>
+{% endblock %}

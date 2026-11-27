@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión · Portal de Noticias{% endblock %}
+{% block titulo_encabezado %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Entrar</button>
+</form>
+{% endblock %}
